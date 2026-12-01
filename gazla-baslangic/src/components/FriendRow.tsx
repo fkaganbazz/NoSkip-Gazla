@@ -3,8 +3,9 @@
  * Components.dc.html ("Arkadaş satırı"), Today.dc.html ve TodayDark.dc.html (yatay arkadaş şeridi).
  */
 import type { ComponentType, ReactNode } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { PressableScale } from '@/components/PressableScale';
 import { AddAvatar, Avatar } from '@/components/Avatar';
 import { flatShadowStyle } from '@/components/FlatShadow';
 import { CloseIcon, type IconProps } from '@/components/icons';
@@ -72,8 +73,9 @@ export function FriendRowButton({
   const inactive = disabled || loading;
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
+      haptic="light"
       disabled={inactive}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? title}
@@ -108,7 +110,7 @@ export function FriendRowButton({
           <Text style={[cardTypography.rowButton, { color: look.fg }]}>{title}</Text>
         </>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -177,13 +179,14 @@ export function FriendRow({ person, status, sub, onPress, accessibilityLabel, ac
         style,
       ]}>
       {onPress ? (
-        <Pressable
+        <PressableScale
+          static
           onPress={onPress}
           accessibilityRole="button"
           accessibilityLabel={label}
           style={({ pressed }) => [styles.main, pressed && styles.pressed]}>
           {body}
-        </Pressable>
+        </PressableScale>
       ) : (
         <View accessible accessibilityLabel={label} style={styles.main}>
           {body}
@@ -273,7 +276,7 @@ export function FriendBubble({ person, done, onPoke, onPress }: FriendBubbleProp
   const t = useT();
   const handler = done ? onPress : onPoke;
   return (
-    <Pressable
+    <PressableScale
       onPress={handler}
       disabled={!handler}
       accessibilityRole={handler ? 'button' : undefined}
@@ -300,7 +303,7 @@ export function FriendBubble({ person, done, onPoke, onPress }: FriendBubbleProp
           <Text style={[cardTypography.bubblePoke, { color: colors.onAccent }]}>{t.common.poke}</Text>
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -310,7 +313,7 @@ export function InviteBubble({ onPress, label: labelProp }: { onPress?: () => vo
   const t = useT();
   const label = labelProp ?? t.components.friendRow.invite;
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={!onPress}
       accessibilityRole="button"
@@ -320,7 +323,7 @@ export function InviteBubble({ onPress, label: labelProp }: { onPress?: () => vo
       <Text numberOfLines={1} style={[cardTypography.bubbleName, { color: colors.textSecondary }]}>
         {label}
       </Text>
-    </Pressable>
+    </PressableScale>
   );
 }
 

@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Reveal } from '@/components/Reveal';
 import { ErrorState, LoadingState } from '@/components/ui';
 import { useAuth, useBadges, useGarden, useStreak } from '@/data';
 import Badges from '@/features/garden/Badges';
@@ -65,17 +66,21 @@ export default function GardenScreen() {
         }>
         {profile && <GardenHeader profile={profile} onSettings={() => router.push('/settings')} />}
 
-        <StatRow
-          currentStreak={streak.data.currentStreak}
-          completed={items.length}
-          longestStreak={streak.data.longestStreak}
-        />
+        <Reveal index={0}>
+          <StatRow
+            currentStreak={streak.data.currentStreak}
+            completed={items.length}
+            longestStreak={streak.data.longestStreak}
+          />
+        </Reveal>
 
-        <GardenShelves
-          items={items}
-          onOpen={(id) => router.push({ pathname: '/challenge/[id]/finished', params: { id } })}
-          onNext={() => router.navigate('/explore')}
-        />
+        <Reveal index={1}>
+          <GardenShelves
+            items={items}
+            onOpen={(id) => router.push({ pathname: '/challenge/[id]/finished', params: { id } })}
+            onNext={() => router.navigate('/explore')}
+          />
+        </Reveal>
         {items.length === 0 && (
           <Text style={[typography.body, styles.emptyText, { color: colors.textBody }]}>
             {t.garden.shelves.empty}
@@ -83,7 +88,9 @@ export default function GardenScreen() {
         )}
 
         {badges.data ? (
-          <Badges badges={badges.data} />
+          <Reveal index={2}>
+            <Badges badges={badges.data} />
+          </Reveal>
         ) : (
           <View style={styles.badgesState}>
             {badges.isError ? (

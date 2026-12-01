@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
+import { PressableScale } from '@/components/PressableScale';
 import Diken from '@/components/Diken';
 import { useT } from '@/i18n';
 import { typography, useTheme } from '@/theme';
@@ -19,7 +20,7 @@ export default function FeaturedCard({ title, activeCount, onPress }: Props) {
   const t = useT();
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={t.explore.featured.a11y(title)}
@@ -40,7 +41,7 @@ export default function FeaturedCard({ title, activeCount, onPress }: Props) {
       <View style={styles.diken} pointerEvents="none">
         <Diken mood="saskin" stage="tam" size={m.featuredDikenSize} />
       </View>
-    </Pressable>
+    </PressableScale>
   );
 }
 

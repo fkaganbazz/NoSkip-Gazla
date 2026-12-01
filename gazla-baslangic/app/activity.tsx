@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Reveal } from '@/components/Reveal';
 import { FriendList } from '@/components/FriendRow';
 import { Button, ErrorState, LoadingState, ScreenHeader, SectionLabel, ToastHost, useToast } from '@/components/ui';
 import { CONGRATS_POKE_ID } from '@/content/pokes';
@@ -175,7 +176,7 @@ export default function ActivityScreen() {
     return (
       <>
         {groups.map((g, gi) => (
-          <View key={g.key}>
+          <Reveal key={g.key} index={gi}>
             <SectionLabel style={{ marginTop: gi === 0 ? m.activitySectionMarginTop : m.activityNextSectionMarginTop }}>
               {g.label}
             </SectionLabel>
@@ -191,7 +192,7 @@ export default function ActivityScreen() {
                 />
               ))}
             </FriendList>
-          </View>
+          </Reveal>
         ))}
         {footer()}
       </>

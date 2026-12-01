@@ -3,8 +3,9 @@
  * (değer + ok). Bölüm etiketi ortak SectionLabel. Bildirimler de aynı dili kullanır.
  */
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { PressableScale } from '@/components/PressableScale';
 import { ChevronRightIcon } from '@/components/icons';
 import { Card, Toggle } from '@/components/ui';
 import { borderWidth, useTheme } from '@/theme';
@@ -109,7 +110,8 @@ export function LinkRow({
 
   if (!onPress) return <View style={rowStyle}>{content}</View>;
   return (
-    <Pressable
+    <PressableScale
+      static
       onPress={onPress}
       disabled={disabled}
       accessibilityRole={accessibilityRole}
@@ -117,7 +119,7 @@ export function LinkRow({
       accessibilityState={{ disabled }}
       style={({ pressed }) => [rowStyle, pressed && { backgroundColor: colors.surfaceMuted }]}>
       {content}
-    </Pressable>
+    </PressableScale>
   );
 }
 

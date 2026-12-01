@@ -1,11 +1,13 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { PressableScale } from '@/components/PressableScale';
 import Diken from '@/components/Diken';
 import { flatShadowStyle } from '@/components/FlatShadow';
 import { AddIcon } from '@/components/icons';
 import type { GardenItem } from '@/data';
 import { useT } from '@/i18n';
-import { useTheme } from '@/theme';
+import { motion, useTheme } from '@/theme';
 import { gardenColors, gardenMetrics as m, gardenTypography } from '@/theme/garden';
 
 import { plantLabel, plantLooks, toShelves } from './logic';
@@ -36,26 +38,27 @@ export default function GardenShelves({ items, onOpen, onNext }: Props) {
               if (slot === 'next') {
                 return (
                   <View key={i} style={styles.cell}>
-                    <Pressable
+                    <PressableScale
                       onPress={onNext}
                       accessibilityRole="button"
                       accessibilityLabel={t.garden.shelves.findNew}
                       style={({ pressed }) => [styles.addTile, { borderColor: c.addTileBorder, opacity: pressed ? 0.7 : 1 }]}>
                       <AddIcon color={c.addTileIcon} size={m.addIconSize} strokeWidth={m.addIconStrokeWidth} />
-                    </Pressable>
+                    </PressableScale>
                   </View>
                 );
               }
               const look = looks[s * m.perShelf + i];
               return (
-                <Pressable
-                  key={slot.challengeId}
-                  onPress={() => onOpen(slot.challengeId)}
-                  accessibilityRole="button"
-                  accessibilityLabel={t.garden.shelves.plantA11y(slot.title)}
-                  style={({ pressed }) => [styles.cell, pressed && { opacity: 0.8 }]}>
-                  <Diken mood={look.mood} gear={look.gear} stage={look.stage} size={m.plantSize} />
-                </Pressable>
+                // Bitkiler rafa sırayla belirir (ekranın giriş anının parçası)
+                <Animated.View key={slot.challengeId} entering={motion.enterUp(s * m.perShelf + i + 1)} style={styles.cell}>
+                  <PressableScale
+                    onPress={() => onOpen(slot.challengeId)}
+                    accessibilityRole="button"
+                    accessibilityLabel={t.garden.shelves.plantA11y(slot.title)}>
+                    <Diken mood={look.mood} gear={look.gear} stage={look.stage} size={m.plantSize} />
+                  </PressableScale>
+                </Animated.View>
               );
             })}
           </View>

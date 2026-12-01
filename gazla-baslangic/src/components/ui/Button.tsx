@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { FlatShadowUnderlay, flatShadowStyle } from '@/components/FlatShadow';
+import { lightHaptic } from '@/media/haptics';
 import {
   borderWidth,
   colorsFor,
@@ -64,6 +65,8 @@ type Props = {
   accessibilityHint?: string;
   /** Kenar boşluğu, flex, genişlik, konum dış çerçeveye; yükseklik ve diğerleri butonun kendisine gider */
   style?: StyleProp<ViewStyle>;
+  /** Dokunuşta hafif titreşim (varsayılan: tok butonlarda açık, metin/sağlayıcı butonlarında kapalı) */
+  haptic?: boolean;
 };
 
 type Look = { bg: string; fg: string; shadow?: string; border?: string; flat?: boolean };
@@ -94,6 +97,7 @@ export default function Button({
   accessibilityLabel,
   accessibilityHint,
   style,
+  haptic,
 }: Props) {
   const theme = useTheme();
   const scheme = schemeOverride ?? theme.scheme;
@@ -151,7 +155,10 @@ export default function Button({
     <View style={frameStyle}>
       {look.shadow && <FlatShadowUnderlay offset={shadow} color={look.shadow} radius={spec.radius} />}
       <Pressable
-        onPress={onPress}
+        onPress={() => {
+          if (haptic ?? (!isText && !look.flat)) lightHaptic();
+          onPress?.();
+        }}
         disabled={inactive}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? (subtitle ? `${title}, ${subtitle}` : title)}

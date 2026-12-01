@@ -3,6 +3,7 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Reveal } from '@/components/Reveal';
 import { FriendList, FriendRow, FriendRowButton } from '@/components/FriendRow';
 import SearchField from '@/components/SearchField';
 import { ErrorState, IconButton, SectionLabel, ToastHost, useToast, type SectionLabelTone } from '@/components/ui';
@@ -250,8 +251,10 @@ export default function FriendsScreen() {
           <View style={{ marginTop: m.sectionFirstMarginTop }}>{renderSearch()}</View>
         ) : (
           <>
-            <InviteCard expanded={friends.isSuccess && friends.data.length === 0} onShare={onShare} />
-            {renderLists()}
+            <Reveal index={0}>
+              <InviteCard expanded={friends.isSuccess && friends.data.length === 0} onShare={onShare} />
+            </Reveal>
+            <Reveal index={1}>{renderLists()}</Reveal>
           </>
         )}
 

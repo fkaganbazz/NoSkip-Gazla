@@ -79,6 +79,7 @@ profiles, friendships, blocks, reports, challenge_templates, challenges, challen
 - Tok buton gölgesi (`box-shadow: 0 Ypx 0`): `src/components/FlatShadow` (`flatShadowStyle` + `FlatShadowUnderlay`; Android 9 altında View ile çizer).
 - İkonlar: `src/components/icons` (çizgi SVG; boyut ve çizgi kalınlığı tema token'larından).
 - `Link asChild` + `Pressable` stil fonksiyonu birlikte kullanma (Slot stil fonksiyonunu düşürüyor); `router.push`/`navigate` kullan.
+- Hareket ve dokunma: `docs/HAREKET.md` (token'lar `motion` / `src/theme/motion.ts`, `PressableScale`, `Reveal`, titreşimler `src/media/haptics.ts`). Yeni basılabilir öğe `PressableScale` ile; ekranın ana blokları `Reveal` ile; ikon kuralları `docs/IKONLAR.md`.
 
 ## Veri katmanı (`src/data`)
 - Ekranlar yalnızca `@/data` kancalarını kullanır (`src/data/hooks.ts`); doğrudan Supabase çağırma. Adlar ve biçim `docs/EKRANLAR.md` "Veri hook'ları" ile aynı:

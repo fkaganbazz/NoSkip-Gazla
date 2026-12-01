@@ -4,6 +4,7 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FriendBubble, InviteBubble } from '@/components/FriendRow';
+import { Reveal } from '@/components/Reveal';
 import { TaskCard } from '@/components/TaskCard';
 import { ErrorState, Skeleton, SkeletonTaskCard, useToast } from '@/components/ui';
 import {
@@ -226,26 +227,27 @@ export default function TodayScreen() {
         refreshControl={<RefreshControl refreshing={today.isRefetching} onRefresh={retry} />}>
         {header}
 
-        <HeroCard done={doneCount} total={total} hero={hero} />
+        <Reveal index={0}>
+          <HeroCard done={doneCount} total={total} hero={hero} />
+        </Reveal>
 
-        <SectionHeader
-          title={t.today.sections.tasks}
-          detail={t.today.sections.tasksDone(doneCount, total)}
-          style={styles.tasksHeader}
-        />
+        <Reveal index={1}>
+          <SectionHeader
+            title={t.today.sections.tasks}
+            detail={t.today.sections.tasksDone(doneCount, total)}
+            style={styles.tasksHeader}
+          />
+        </Reveal>
         <View style={styles.tasks}>
-          {rows.map((row) => (
-            <TaskCard
-              key={row.id}
-              task={row}
-              onPressAction={() => onAction(row.id)}
-              onPressBody={() => onBody(row.id)}
-            />
+          {rows.map((row, i) => (
+            <Reveal key={row.id} index={2 + i} reflow exit>
+              <TaskCard task={row} onPressAction={() => onAction(row.id)} onPressBody={() => onBody(row.id)} />
+            </Reveal>
           ))}
         </View>
 
         {friendRows.length > 0 && (
-          <>
+          <Reveal index={2 + rows.length}>
             <SectionHeader
               title={t.today.sections.friends}
               detail={waiting > 0 ? t.today.sections.friendsWaiting(waiting) : undefined}
@@ -264,7 +266,7 @@ export default function TodayScreen() {
               ))}
               <InviteBubble onPress={() => router.push('/invite-friends')} />
             </View>
-          </>
+          </Reveal>
         )}
       </ScrollView>
       {toasts}

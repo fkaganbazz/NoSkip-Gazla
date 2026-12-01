@@ -11,7 +11,25 @@ export function successHaptic(): void {
   Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
 }
 
-/** Hafif dokunuş — seri kartında gün dolarken */
+/** Seçim değişti — anahtar, sekme, segment, seçenek, sayı adımı */
+export function selectionHaptic(): void {
+  if (Platform.OS === 'web') return;
+  Haptics.selectionAsync().catch(() => {});
+}
+
+/** Orta vuruş — önemli onay (dürt gönder, challenge başlat) */
+export function mediumHaptic(): void {
+  if (Platform.OS === 'web') return;
+  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+}
+
+/** Uyarı — işlem başarısız */
+export function errorHaptic(): void {
+  if (Platform.OS === 'web') return;
+  Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
+}
+
+/** Hafif dokunuş — birincil buton, görev işaretleme, seri kartında gün dolarken */
 export function lightHaptic(): void {
   if (Platform.OS === 'web') return;
   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});

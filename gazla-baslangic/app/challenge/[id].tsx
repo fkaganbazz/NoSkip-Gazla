@@ -3,6 +3,8 @@ import { useCallback, useMemo, useState, type ComponentType, type ReactNode } fr
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Reveal } from '@/components/Reveal';
+import { BottomFade } from '@/components/BottomFade';
 import ActionSheet, { type ActionSheetItem } from '@/components/ActionSheet';
 import { CategoryTile } from '@/components/CategoryTile';
 import { AddIcon, CameraIcon, CheckIcon, HandIcon, type IconProps } from '@/components/icons';
@@ -233,34 +235,41 @@ export default function ChallengeDetailScreen() {
           )}
         </View>
 
-        <View style={styles.titleRow}>
+        <Reveal index={0} style={styles.titleRow}>
           <CategoryTile icon={ch.icon} tint={ch.tint} size={56} />
           <Text accessibilityRole="header" style={[typo.title, styles.title, { color: colors.text }]}>
             {ch.title}
           </Text>
-        </View>
+        </Reveal>
 
-        <View style={styles.chips}>
+        <Reveal index={1} style={styles.chips}>
           <Chip size="xs" tone="ink" label={t.common.days(ch.durationDays)} />
           {ch.category && <Chip size="xs" tint={ch.tint} label={t.challenge.categories[ch.category]} />}
           {ch.memberCount > 0 && <Chip size="xs" tone="warning" label={t.common.people(ch.memberCount)} />}
           {reminderTime && <Chip size="xs" tone="muted" label={t.challenge.detail.reminderChip(hhmm(reminderTime))} />}
-        </View>
+        </Reveal>
 
-        <ProgressCard
-          title={progressTitle}
-          detail={progressDetail}
-          doneToday={phase.kind === 'running' && !!task?.done}
-          days={days}
-        />
+        <Reveal index={2}>
+          <ProgressCard
+            title={progressTitle}
+            detail={progressDetail}
+            doneToday={phase.kind === 'running' && !!task?.done}
+            days={days}
+          />
+        </Reveal>
 
         {board.error ? (
           <ErrorState message={board.error.message} onRetry={() => board.refetch()} />
         ) : (
-          members.length > 0 && <BoardCard members={members} meId={meId} running={phase.kind === 'running'} onPoke={goPoke} />
+          members.length > 0 && (
+            <Reveal index={3}>
+              <BoardCard members={members} meId={meId} running={phase.kind === 'running'} onPoke={goPoke} />
+            </Reveal>
+          )
         )}
       </ScrollView>
 
+      {cta && <BottomFade height={m.ctaReserve + ctaBottom} />}
       {cta && (
         <View style={[styles.cta, { bottom: ctaBottom }]}>
           {checkin.mark.error && <Toast message={checkin.mark.error.message} />}

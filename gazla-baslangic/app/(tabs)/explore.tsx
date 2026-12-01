@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Reveal } from '@/components/Reveal';
 import SearchField from '@/components/SearchField';
 import { Button, ErrorState, LoadingState } from '@/components/ui';
 import { useChallengeTemplates, useFeaturedTemplate, type ChallengeCategory } from '@/data';
@@ -79,14 +80,16 @@ export default function ExploreScreen() {
         <CategoryChips value={category} onChange={setCategory} />
 
         {!filtering && featured && (
-          <FeaturedCard
-            title={featured.title}
-            activeCount={featured.activeCount}
-            onPress={() => openTemplate(featured.id)}
-          />
+          <Reveal index={0} exit>
+            <FeaturedCard
+              title={featured.title}
+              activeCount={featured.activeCount}
+              onPress={() => openTemplate(featured.id)}
+            />
+          </Reveal>
         )}
 
-        <View style={styles.listHeader}>
+        <Reveal index={1} reflow style={styles.listHeader}>
           <Text accessibilityRole="header" style={[typography.sectionTitle, styles.listTitle, { color: colors.text }]}>
             {listTitle}
           </Text>
@@ -95,7 +98,7 @@ export default function ExploreScreen() {
               <Text style={[typography.captionStrong, { color: colors.actionText }]}>{t.explore.screen.seeAll}</Text>
             </Pressable>
           )}
-        </View>
+        </Reveal>
 
         {list.length > 0 ? (
           <TemplateList templates={list} onOpen={openTemplate} onCreate={showAll ? openCreate : undefined} />

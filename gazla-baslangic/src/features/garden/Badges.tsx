@@ -1,6 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { LockIcon } from '@/components/icons';
 import type { Badge } from '@/data';
 import { useT } from '@/i18n';
 import { borderWidth, typography, useTheme } from '@/theme';
@@ -13,8 +12,9 @@ type Props = {
   badges: Badge[];
 };
 
-// "Rozetler n / 12" (Garden.dc.html): kazanılanlar renkli dairede ikon + ad, kilitliler gri zeminde
-// kesikli halka + kilit ve "Kilitli". Satırda 4 kutu; kazanılanlar önce.
+// "Rozetler n / 12" (Garden.dc.html): kazanılanlar renkli dairede ikon + ad; kilitliler gri zeminde kesikli halka
+// içinde kendi ikonu ve adı, soluk (neyin kazanılabileceği görünsün; 2026-12, tasarımdaki "Kilitli" yerine).
+// Satırda 4 kutu; kazanılanlar önce.
 export default function Badges({ badges }: Props) {
   const { colors } = useTheme();
   const t = useT();
@@ -52,6 +52,7 @@ function BadgeTile({ badge }: { badge: Badge }) {
   const t = useT();
   const c = gardenColors[scheme];
 
+  const Icon = badgeIcons[badge.icon];
   if (!badge.earnedAt) {
     return (
       <View
@@ -59,14 +60,15 @@ function BadgeTile({ badge }: { badge: Badge }) {
         accessibilityLabel={t.garden.badges.lockedA11y(badge.title, badge.description)}
         style={[styles.tile, styles.lockedTile, { backgroundColor: colors.surfaceMuted }]}>
         <View style={[styles.circle, styles.lockedRing, { borderColor: c.badgeLockedRing }]}>
-          <LockIcon color={c.badgeLockedIcon} size={m.badgeLockIconSize} strokeWidth={m.badgeIconStrokeWidth} />
+          <Icon color={c.badgeLockedIcon} size={m.badgeLockIconSize} strokeWidth={m.badgeIconStrokeWidth} />
         </View>
-        <Text style={[typography.smallStrong, styles.label, { color: colors.textSecondary }]}>{t.garden.badges.locked}</Text>
+        <Text numberOfLines={2} style={[typography.smallStrong, styles.label, { color: colors.textSecondary }]}>
+          {badge.title}
+        </Text>
       </View>
     );
   }
 
-  const Icon = badgeIcons[badge.icon];
   return (
     <View
       accessible

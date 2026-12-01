@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
+import { PressableScale } from '@/components/PressableScale';
 import { CategoryTile } from '@/components/CategoryTile';
 import { AddIcon } from '@/components/icons';
 import { Card, Chip } from '@/components/ui';
@@ -29,7 +30,8 @@ export default function TemplateList({ templates, onOpen, onCreate }: Props) {
         const last = i === templates.length - 1 && !onCreate;
         return (
           <Fragment key={tp.id}>
-            <Pressable
+            <PressableScale
+              static
               onPress={() => onOpen(tp.id)}
               accessibilityRole="button"
               accessibilityLabel={t.explore.list.rowA11y(tp.title, meta, tp.defaultDurationDays)}
@@ -50,13 +52,14 @@ export default function TemplateList({ templates, onOpen, onCreate }: Props) {
                 label={t.common.days(tp.defaultDurationDays)}
                 style={styles.pill}
               />
-            </Pressable>
+            </PressableScale>
             {!last && <View style={[styles.divider, { backgroundColor: c.rowDivider }]} />}
           </Fragment>
         );
       })}
       {onCreate && (
-        <Pressable
+        <PressableScale
+          static
           onPress={onCreate}
           accessibilityRole="button"
           style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.surfaceMuted }]}>
@@ -65,7 +68,7 @@ export default function TemplateList({ templates, onOpen, onCreate }: Props) {
           <View style={styles.texts}>
             <Text style={[exploreTypography.rowTitle, { color: colors.actionText }]}>{t.explore.list.createOwn}</Text>
           </View>
-        </Pressable>
+        </PressableScale>
       )}
     </Card>
   );

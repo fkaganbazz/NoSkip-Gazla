@@ -3,10 +3,20 @@
  * seçim kutusu (segment), anahtar, seçim düğmesi, onay kutusu, bölüm etiketi, kart.
  */
 import { useRouter } from 'expo-router';
-import { createElement, isValidElement, type ComponentType, type ReactElement, type ReactNode } from 'react';
+import { createElement, isValidElement, useEffect, useRef, useState, type ComponentType, type ReactElement, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, {
+  interpolateColor,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { BackIcon, CheckIcon, CloseIcon, DotsIcon, type IconProps } from '@/components/icons';
+import { PressableScale } from '@/components/PressableScale';
+import { selectionHaptic } from '@/media/haptics';
 import { useLanguage, useT, type Language } from '@/i18n';
 import {
   borderWidth,
@@ -15,6 +25,7 @@ import {
   componentMetrics as cm,
   componentTypography as ct,
   layout,
+  motion,
   radius,
   typography,
   useTheme,
@@ -100,7 +111,7 @@ export function IconButton({
   }
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}
       disabled={disabled}
       accessibilityRole="button"
@@ -119,7 +130,7 @@ export function IconButton({
       ]}>
       {glyph}
       {children}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -284,8 +295,9 @@ export function Chip({
   }
   const slop = height ? (layout.minTouchTarget - height) / 2 : undefined;
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
+      haptic="selection"
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ selected }}
@@ -294,7 +306,7 @@ export function Chip({
       hitSlop={slop ? { top: slop, bottom: slop } : undefined}
       style={chipStyle}>
       {content}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -338,30 +350,53 @@ export function Segmented<T extends string>({
   const c = componentColors[scheme];
   const tabs = role === 'tabs';
   const shadow = tabs ? c.segmentShadow : c.segmentShadowRadio;
+  const height = size === 'lg' ? cm.segmentHeightLg : cm.segmentHeight;
+  // Seçili hücrenin zemini hücreler arasında kayar (genişlik iz ölçülünce bilinir)
+  const [trackWidth, setTrackWidth] = useState(0);
+  const count = options.length;
+  const cell = trackWidth ? (trackWidth - cm.segmentPadding * 2 - cm.segmentPadding * (count - 1)) / count : 0;
+  const index = options.findIndex((o) => o.value === value);
+  const x = useSharedValue(-1);
+  useEffect(() => {
+    if (!cell || index < 0) return;
+    const target = index * (cell + cm.segmentPadding);
+    x.value = x.value < 0 ? target : withSpring(target, motion.SPRING);
+  }, [cell, index, x]);
+  const thumbStyle = useAnimatedStyle(() => ({ opacity: x.value < 0 ? 0 : 1, transform: [{ translateX: x.value }] }));
+
   return (
     <View
       role={tabs ? 'tablist' : 'radiogroup'}
       aria-label={accessibilityLabel}
+      onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
       style={[styles.segmentTrack, { backgroundColor: c.segmentTrack }, style]}>
+      {index >= 0 && (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.segmentThumb,
+            { width: cell, height, backgroundColor: c.segmentThumb, boxShadow: `0 1px 3px ${shadow}` },
+            thumbStyle,
+          ]}
+        />
+      )}
       {options.map((o) => {
         const active = o.value === value;
         const disabled = !!o.disabled;
         return (
           <Pressable
             key={o.value}
-            onPress={() => onChange(o.value)}
+            onPress={() => {
+              if (!active) selectionHaptic();
+              onChange(o.value);
+            }}
             disabled={disabled}
             role={tabs ? 'tab' : 'radio'}
             aria-selected={tabs ? active : undefined}
             aria-checked={tabs ? undefined : active}
             // Pasif hücre: iOS/Android accessibilityState.disabled, web aria-disabled
             aria-disabled={disabled || undefined}
-            style={[
-              styles.segment,
-              { height: size === 'lg' ? cm.segmentHeightLg : cm.segmentHeight },
-              active && { backgroundColor: c.segmentThumb, boxShadow: `0 1px 3px ${shadow}` },
-              disabled && { opacity: cm.disabledOpacity },
-            ]}>
+            style={[styles.segment, { height }, disabled && { opacity: cm.disabledOpacity }]}>
             <Text
               numberOfLines={1}
               style={[
@@ -389,32 +424,64 @@ type ToggleProps = {
 export function Toggle({ value, onChange, accessibilityLabel, disabled }: ToggleProps) {
   const { colors, scheme } = useTheme();
   const c = componentColors[scheme];
+  // 0 kapalı, 1 açık: topuz yayla kayar, iz rengi zamanlamayla geçer
+  const on = useSharedValue(value ? 1 : 0);
+  useEffect(() => {
+    on.value = withSpring(value ? 1 : 0, motion.SPRING);
+  }, [value, on]);
+  const travel = cm.toggleWidth - cm.toggleKnob - cm.toggleInset * 2;
+  const offColor = c.toggleOff;
+  const onColor = colors.action;
+  const trackStyle = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(Math.min(1, Math.max(0, on.value)), [0, 1], [offColor, onColor]),
+  }));
+  const knobStyle = useAnimatedStyle(() => ({ transform: [{ translateX: on.value * travel }] }));
   return (
     <Pressable
-      onPress={() => onChange(!value)}
+      onPress={() => {
+        selectionHaptic();
+        onChange(!value);
+      }}
       disabled={disabled}
       role="switch"
       aria-label={accessibilityLabel}
       aria-checked={value}
       aria-disabled={disabled || undefined}
       hitSlop={6}
-      style={[styles.toggle, { backgroundColor: value ? colors.action : c.toggleOff, opacity: disabled ? cm.disabledOpacity : 1 }]}>
-      <View
-        style={[
-          styles.knob,
-          { backgroundColor: c.toggleKnob, left: value ? cm.toggleWidth - cm.toggleKnob - cm.toggleInset : cm.toggleInset },
-        ]}
-      />
+      style={{ opacity: disabled ? cm.disabledOpacity : 1 }}>
+      <Animated.View style={[styles.toggle, trackStyle]}>
+        <Animated.View style={[styles.knob, { backgroundColor: c.toggleKnob, left: cm.toggleInset }, knobStyle]} />
+      </Animated.View>
     </Pressable>
   );
+}
+
+/** Seçilince kısa yay "tık" (ilk çizimde değil, yalnızca değişince) */
+function useSelectPop(active: boolean) {
+  const reduced = useReducedMotion();
+  const scale = useSharedValue(1);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    if (active && !reduced) {
+      scale.value = 0.6;
+      scale.value = withSpring(1, motion.SPRING);
+    }
+  }, [active, reduced, scale]);
+  return useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 }
 
 /** Seçim düğmesi (yalnızca görünüm; satırın kendisi basılır) */
 export function Radio({ selected }: { selected: boolean }) {
   const { colors, scheme } = useTheme();
+  const pop = useSelectPop(selected);
   return (
-    <View
+    <Animated.View
       style={[
+        pop,
         styles.radio,
         selected
           ? { borderWidth: cm.radioOnBorder, borderColor: colors.action }
@@ -427,16 +494,18 @@ export function Radio({ selected }: { selected: boolean }) {
 /** Onay kutusu (yalnızca görünüm) */
 export function Checkbox({ checked }: { checked: boolean }) {
   const { colors, scheme } = useTheme();
+  const pop = useSelectPop(checked);
   return (
-    <View
+    <Animated.View
       style={[
+        pop,
         styles.checkbox,
         checked
           ? { backgroundColor: colors.action }
           : { borderWidth: cm.radioOffBorder, borderColor: componentColors[scheme].radioOff },
       ]}>
       {checked && <CheckIcon color={colors.onAction} size={cm.checkIconSize} strokeWidth={cm.checkIconStroke} />}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -488,14 +557,14 @@ export function Card({ children, onPress, accessibilityLabel, accessibilityHint,
   const base = [styles.card, { backgroundColor: colors.surface, borderColor: colors.border }];
   if (!onPress) return <View style={[base, style]}>{children}</View>;
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
       style={({ pressed }) => [base, pressed && { backgroundColor: colors.surfaceMuted }, style]}>
       {children}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -541,6 +610,13 @@ const styles = StyleSheet.create({
     gap: cm.segmentPadding,
     padding: cm.segmentPadding,
     borderRadius: cm.segmentTrackRadius,
+  },
+  // Kayan seçili zemin: izin iç boşluğundan başlar
+  segmentThumb: {
+    position: 'absolute',
+    top: cm.segmentPadding,
+    left: cm.segmentPadding,
+    borderRadius: cm.segmentRadius,
   },
   segment: {
     flex: 1,

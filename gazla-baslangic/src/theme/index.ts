@@ -18,6 +18,7 @@ export { dikenColors } from './diken';
 export { actionSheetMetrics, actionSheetTypography, sheetColors, sheetDikenMetrics, sheetMetrics, type SheetColors } from './sheet';
 export { speechBubbleColors, speechBubbleMetrics, speechBubbleTypography, type SpeechBubbleColors } from './speechBubble';
 export { borderWidth, iconMetrics, layout, radius, spacing } from './spacing';
+export * as motion from './motion';
 export { tabBarColors, tabBarMetrics, type TabBarColors } from './tabBar';
 export { todayColors, todayMetrics, todayTypography, type TodayColors } from './today';
 export { fontAssets, fonts, typography, type TypographyVariant } from './typography';

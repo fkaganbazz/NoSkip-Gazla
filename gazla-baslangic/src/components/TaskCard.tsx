@@ -1,5 +1,6 @@
-import { memo } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 
 import { CategoryTile } from '@/components/CategoryTile';
 import { FlatShadowUnderlay, flatShadowStyle } from '@/components/FlatShadow';
@@ -7,7 +8,8 @@ import { AddIcon, CameraIcon, CheckIcon } from '@/components/icons';
 import { ProgressBar } from '@/components/ProgressBar';
 import type { ChallengeCategory, ChallengeIconKey, ChallengeTintKey, TaskType } from '@/data/types';
 import { useT, type Messages } from '@/i18n';
-import { borderWidth, cardColors, cardMetrics as m, cardTypography, useTheme } from '@/theme';
+import { lightHaptic } from '@/media/haptics';
+import { borderWidth, cardColors, cardMetrics as m, cardTypography, motion, useTheme } from '@/theme';
 
 /** Görev kartının gösterdiği veri (Bugün: `toTaskRow`) */
 export type TaskCardTask = {
@@ -82,43 +84,78 @@ function actionLabel(task: TaskCardTask, t: Messages) {
   return task.done ? l.checkDone : l.checkTodo;
 }
 
-/** Sağdaki 52 px buton: yapıldı (dolu yeşil + tik), işaretle (yeşil kenar + soluk tik), fotoğraf, sayı */
+/**
+ * Sağdaki 52 px buton: yapıldı (dolu yeşil + tik), işaretle (yeşil kenar + soluk tik), fotoğraf, sayı.
+ * Yapılınca yeşil dolgu ortadan büyür, ikon tike döner (0.25 → 1), buton kısa bir "tık" yapar; geri alınca tersi.
+ * İlk çizimde animasyon yok.
+ */
 function ActionButton({ task, onPress }: { task: TaskCardTask; onPress?: () => void }) {
   const { colors, scheme } = useTheme();
   const t = useT();
+  const reduced = useReducedMotion();
   const c = cardColors[scheme];
   const shadow = task.done ? colors.actionShadow : c.todoShadow;
 
+  const done = useSharedValue(task.done ? 1 : 0);
+  const pop = useSharedValue(1);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    done.value = withSpring(task.done ? 1 : 0, motion.SPRING);
+    if (task.done && !reduced) pop.value = withSequence(withTiming(0.9, { duration: 90 }), withSpring(1, motion.SPRING));
+  }, [task.done, reduced, done, pop]);
+
+  const fillStyle = useAnimatedStyle(() => ({
+    opacity: Math.min(1, done.value * 2),
+    transform: [{ scale: 0.2 + 0.8 * done.value }],
+  }));
+  const doneIconStyle = useAnimatedStyle(() => ({ opacity: done.value, transform: [{ scale: 0.25 + 0.75 * done.value }] }));
+  const todoIconStyle = useAnimatedStyle(() => ({ opacity: 1 - done.value, transform: [{ scale: 1 - 0.75 * done.value }] }));
+  const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
+
+  const todoIcon =
+    task.taskType === 'photo' ? (
+      <CameraIcon color={colors.actionText} size={m.todoIconSize} strokeWidth={m.todoCameraStrokeWidth} />
+    ) : task.taskType === 'number' ? (
+      <AddIcon color={colors.actionText} size={m.todoIconSize} strokeWidth={m.todoPlusStrokeWidth} />
+    ) : (
+      <CheckIcon color={c.todoCheckIcon} size={m.todoIconSize} strokeWidth={m.todoCheckStrokeWidth} />
+    );
+
   return (
-    <View style={styles.actionFrame}>
+    <Animated.View style={[styles.actionFrame, popStyle]}>
       <FlatShadowUnderlay offset={m.actionShadow} color={shadow} size={m.actionSize} radius={m.actionSize / 2} />
       <Pressable
-        onPress={onPress}
+        onPress={() => {
+          // İşaretle tipinde dokunuş anında; diğerleri kendi ekranını açar
+          if (task.taskType === 'check' && !task.done) lightHaptic();
+          onPress?.();
+        }}
         disabled={!onPress}
         accessibilityRole="button"
         accessibilityLabel={`${task.title}: ${actionLabel(task, t)}`}
         accessibilityState={{ checked: task.done, disabled: !onPress }}
         style={({ pressed }) => [
           styles.action,
-          task.done
-            ? { backgroundColor: colors.action }
-            : { backgroundColor: c.todoBg, borderWidth: m.actionBorder, borderColor: colors.action },
+          { backgroundColor: c.todoBg, borderWidth: m.actionBorder, borderColor: colors.action },
           // Basılınca tok butonlar gibi aşağı iner, gölge o kadar kısalır
           pressed
             ? [{ transform: [{ translateY: m.actionPressOffset }] }, flatShadowStyle(m.actionShadow - m.actionPressOffset, shadow)]
             : flatShadowStyle(m.actionShadow, shadow),
         ]}>
-        {task.done ? (
+        {/* Yeşil dolgu ortadan büyür (kenarın üstüne taşar ki kenar görünmesin) */}
+        <Animated.View pointerEvents="none" style={[styles.actionFill, { backgroundColor: colors.action }, fillStyle]} />
+        <Animated.View pointerEvents="none" style={[styles.actionIcon, todoIconStyle]}>
+          {todoIcon}
+        </Animated.View>
+        <Animated.View pointerEvents="none" style={[styles.actionIcon, doneIconStyle]}>
           <CheckIcon color={colors.onAction} size={m.doneIconSize} strokeWidth={m.doneIconStrokeWidth} />
-        ) : task.taskType === 'photo' ? (
-          <CameraIcon color={colors.actionText} size={m.todoIconSize} strokeWidth={m.todoCameraStrokeWidth} />
-        ) : task.taskType === 'number' ? (
-          <AddIcon color={colors.actionText} size={m.todoIconSize} strokeWidth={m.todoPlusStrokeWidth} />
-        ) : (
-          <CheckIcon color={c.todoCheckIcon} size={m.todoIconSize} strokeWidth={m.todoCheckStrokeWidth} />
-        )}
+        </Animated.View>
       </Pressable>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -161,5 +198,16 @@ const styles = StyleSheet.create({
     borderRadius: m.actionSize / 2,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  actionFill: {
+    position: 'absolute',
+    top: -m.actionBorder,
+    left: -m.actionBorder,
+    width: m.actionSize,
+    height: m.actionSize,
+    borderRadius: m.actionSize / 2,
+  },
+  actionIcon: {
+    position: 'absolute',
   },
 });
