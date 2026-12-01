@@ -1,12 +1,12 @@
-# NoSkip Terms of Use
+# Gazla Terms of Use
 
 Last updated: [DATE]
 
-Thanks for using NoSkip (called Gazla in Turkish; the "App"). The App is provided by [PUBLISHER] ("we"). By creating an
+Thanks for using Gazla (the "App"). The App is provided by [PUBLISHER] ("we"). By creating an
 account or using the App, you agree to these terms. If you don't agree, don't use the App.
 
 ## 1. What the App does
-NoSkip lets you do 7, 10 or 30-day challenges with your friends: check in every day, keep your streak, and poke your
+Gazla lets you do 7, 10 or 30-day challenges with your friends: check in every day, keep your streak, and poke your
 friends with ready-made messages. The App is free and shows ads.
 
 ## 2. Who can use it

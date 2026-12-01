@@ -13,7 +13,7 @@ adımlarla aynı anda yürüyebilir.
 ---
 
 ## Adım 1: Kararlar (bugün, hesap açmadan önce)
-1. **Tek uygulama mı, iki uygulama mı?** Öneri: tek uygulama. Telefon Türkçeyse "Gazla", diğer dillerde "NoSkip" adıyla
+1. **Tek uygulama mı, iki uygulama mı?** ✅ Tek uygulama, her dilde "Gazla" (mağazada "Gazla: Challenges with Friends"; NoSkip adı başkasında olduğu için bırakıldı). Önceki öneri: telefon Türkçeyse "Gazla", diğer dillerde "NoSkip" adıyla
    görünür; mağazada da dil başına ayrı ad ve açıklama olur. İki ayrı uygulama her işi iki katına çıkarır.
 2. **Uygulama kimliği (bundle id / paket adı):** ✅ `com.kratsonline.noskip`. Mağazaya çıktıktan sonra **değiştirilemez**. Marka
    global olarak NoSkip olacaksa daha nötr bir kimlik (örn. `com.krats.noskip`) düşün.
@@ -139,7 +139,7 @@ adımlarla aynı anda yürüyebilir.
 ## Sen hesaplarla uğraşırken benim yapacaklarım
 1. **Giriş dönüşü hatası:** Supabase'e bağlanınca e-postayla giriş linki ve tarayıcıdan giriş (Android'de Apple) oturumu
    açamıyor. Dönüş adresini karşılayan sayfa ve PKCE akışı eksik. Bunu düzelteceğim.
-2. **İngilizce:** çeviri altyapısı, bütün metinlerin İngilizcesi, dile göre uygulama adı (Gazla / NoSkip), şablon ve dürtme
+2. **İngilizce:** çeviri altyapısı, bütün metinlerin İngilizcesi, uygulama adı (her dilde Gazla), şablon ve dürtme
    mesajlarının İngilizceleri.
 3. **Sentry kurulumu:** DSN gelince açılacak şekilde.
 4. **Taslak metinler:** yasal metinler, mağaza metinleri, giriş e-postası metinleri.

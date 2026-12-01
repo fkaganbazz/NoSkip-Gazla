@@ -2,7 +2,7 @@
 
 Son güncelleme: [TARİH]
 
-Gazla'yı (İngilizce adıyla NoSkip; bundan sonra "Uygulama") kullandığın için teşekkürler. Uygulamayı [YAYINCI]
+Gazla'yı (bundan sonra "Uygulama") kullandığın için teşekkürler. Uygulamayı [YAYINCI]
 ("biz") sunar. Hesap açarak ya da Uygulamayı kullanarak bu koşulları kabul etmiş olursun. Kabul etmiyorsan Uygulamayı
 kullanma.
 

@@ -8,7 +8,7 @@ Supabase şablonları kullanıcı başına dil seçmez; tek şablonda iki dil g�
 (istemci kayıtta `options.data.locale` gönderirse). Öneri: başlangıçta iki dilli tek şablon.
 
 ## Giriş bağlantısı (Magic Link)
-**Konu:** Gazla giriş linkin · Your NoSkip sign-in link
+**Konu:** Gazla giriş linkin · Your Gazla sign-in link
 
 **TR**
 - Başlık: Gazla'ya giriş yap
@@ -18,14 +18,14 @@ Supabase şablonları kullanıcı başına dil seçmez; tek şablonda iki dil g�
 - Alt not: Bu e-postayı sen istemediysen yok sayabilirsin; hesabına kimse giriş yapmaz.
 
 **EN**
-- Title: Sign in to NoSkip
+- Title: Sign in to Gazla
 - Text: Tap the button below to open the app and pick up where you left off. The link works for 1 hour; open it on the
   phone where you asked to sign in.
 - Button: Sign in
 - Footer: If you didn't ask for this, you can ignore this email; nobody can sign in to your account.
 
 ## İlk kayıt (Confirm signup)
-**Konu:** Gazla'ya hoş geldin · Welcome to NoSkip
+**Konu:** Gazla'ya hoş geldin · Welcome to Gazla
 
 **TR**
 - Başlık: Hoş geldin! Diken seni bekliyor

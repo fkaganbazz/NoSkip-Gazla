@@ -2,7 +2,7 @@
 
 Son güncelleme: [TARİH]
 
-Bu politika, Gazla'nın (İngilizce adıyla NoSkip; "Uygulama") hangi verileri neden topladığını, kimlerle paylaştığını ve
+Bu politika, Gazla'nın ("Uygulama") hangi verileri neden topladığını, kimlerle paylaştığını ve
 haklarını anlatır. Veri sorumlusu: [YAYINCI], [ADRES], [DESTEK E-POSTASI]. Türkiye'deki kullanıcılar için ayrıca
 KVKK Aydınlatma Metni'ne bak.
 

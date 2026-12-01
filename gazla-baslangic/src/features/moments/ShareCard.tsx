@@ -17,7 +17,7 @@ type Props = {
 };
 
 // Paylaşım kartı — design/ShareCard.dc.html (360×640, story oranı). Yeşil zemin iki modda aynı.
-// Uygulama adı dile göre (Gazla / NoSkip); challenge adı içerik, o dilin kurallarıyla küçük harfe çevrilir.
+// Uygulama adı (her dilde Gazla); challenge adı içerik, o dilin kurallarıyla küçük harfe çevrilir.
 export default function ShareCard({ durationDays, title, name, username, stage }: Props) {
   const t = useT();
   const lang = useLanguage();

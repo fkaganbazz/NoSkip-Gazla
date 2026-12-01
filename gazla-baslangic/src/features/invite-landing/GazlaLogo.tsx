@@ -5,7 +5,7 @@ import { useT } from '@/i18n';
 import { useTheme } from '@/theme';
 import { inviteColors, inviteMetrics as m, inviteTypography } from '@/theme/explore';
 
-// Uygulama ikonu (Diken yüzü) + uygulama adı ("Gazla" / "NoSkip"; InviteLanding.dc.html üst satır).
+// Uygulama ikonu (Diken yüzü) + uygulama adı ("Gazla"; InviteLanding.dc.html üst satır).
 export default function GazlaLogo() {
   const { colors, scheme } = useTheme();
   const t = useT();

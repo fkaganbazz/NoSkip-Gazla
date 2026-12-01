@@ -4,7 +4,7 @@ export const notifications: typeof tr = {
   channels: {
     default: {
       name: 'General',
-      description: 'Other notifications from NoSkip',
+      description: 'Other notifications from Gazla',
     },
     diken: {
       name: 'Diken',

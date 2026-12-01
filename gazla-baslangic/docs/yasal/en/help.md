@@ -1,8 +1,8 @@
-# NoSkip Help
+# Gazla Help
 
 ## Getting started
 
-**What is NoSkip?**
+**What is Gazla?**
 An app for doing 7, 10 or 30-day challenges with your friends. Check in every day, keep the streak, poke the slackers.
 Diken is watching.
 

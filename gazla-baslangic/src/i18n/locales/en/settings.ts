@@ -32,7 +32,7 @@ export const settings: typeof tr = {
     profileUpdated: 'Profile updated.',
     pageOpenFailed: "Couldn't open the page. Try again in a bit.",
     mailOpenFailed: (email) => `Couldn't open your email app. You can write to us at ${email}.`,
-    supportSubject: 'NoSkip support',
+    supportSubject: 'Gazla support',
     dayEndDescription: (timezone) =>
       `Choose how long after midnight you can still check in for yesterday. Based on your time zone: ${timezone}.`,
   },

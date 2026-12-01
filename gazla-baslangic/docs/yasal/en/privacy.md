@@ -1,8 +1,8 @@
-# NoSkip Privacy Policy
+# Gazla Privacy Policy
 
 Last updated: [DATE]
 
-This policy explains what data NoSkip (called Gazla in Turkish; the "App") collects, why, who it's shared with, and your
+This policy explains what data Gazla (the "App") collects, why, who it's shared with, and your
 rights. Data controller: [PUBLISHER], [ADDRESS], [SUPPORT EMAIL].
 
 In short: we collect only what the App needs to work and we don't sell your data. Your photo proofs are visible only to

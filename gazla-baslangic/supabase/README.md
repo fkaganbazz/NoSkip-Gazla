@@ -315,7 +315,7 @@ DATABASE_URL=postgresql://postgres@127.0.0.1:54329/postgres npm run gen:types
 
 ## Dil
 
-Uygulama Türkçe (Gazla) ve İngilizce (NoSkip). Sunucunun ürettiği metinler kullanıcının diline şöyle uyar:
+Uygulama Türkçe ve İngilizce (adı ikisinde de Gazla). Sunucunun ürettiği metinler kullanıcının diline şöyle uyar:
 
 - **Kullanıcının dili** `user_settings.locale` ('tr' | 'en', varsayılan 'tr'). İstemci uygulama dilini yazar:
   profil oluştururken `complete_profile(p_locale)`, sonra oturum açıkken dil değişince ya da açılışta farklıysa

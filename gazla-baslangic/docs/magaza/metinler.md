@@ -1,6 +1,7 @@
 # Mağaza metinleri ve beyanlar (taslak)
 
-Tek uygulama, iki dil: Türkçe mağaza sayfasında **Gazla**, İngilizce (ve diğer dillerin varsayılanı) **NoSkip**.
+Tek uygulama, tek ad: **Gazla**. Mağaza adı Türkçede "Gazla: Arkadaşlarla Challenge", İngilizcede (ve diğer dillerin
+varsayılanı) "Gazla: Challenges with Friends".
 Karakter sınırları parantez içinde; metinler sınırın altında.
 
 ---
@@ -46,7 +47,7 @@ Karakter sınırları parantez içinde; metinler sınırın altında.
 - **Destek URL'si**: https://[ALAN ADI]/yardim · **Gizlilik URL'si**: https://[ALAN ADI]/gizlilik
 
 ### İngilizce (en-US; diğer dillerin varsayılanı)
-- **Name** (30): NoSkip: Friends Challenges
+- **Name** (30): Gazla: Challenges with Friends
 - **Subtitle** (30): Daily habits, together
 - **Promotional text** (170): Start 7, 10 or 30-day challenges with your friends. Check in daily, keep the streak, poke the
   slackers. Diken is watching.
@@ -55,7 +56,7 @@ Karakter sınırları parantez içinde; metinler sınırın altında.
 
   Don't skip. Your friends won't let you.
 
-  NoSkip is the most fun way to build habits — not alone, but with your friends. Pick a challenge, invite your friends, check
+  Gazla is the most fun way to build habits — not alone, but with your friends. Pick a challenge, invite your friends, check
   in every day. If someone forgets, the others poke them.
 
   HOW IT WORKS
@@ -78,7 +79,7 @@ Karakter sınırları parantez içinde; metinler sınırın altında.
   Photo proofs are visible only to your friends in that challenge. Your contacts' addresses never leave your phone. You can
   delete your account right in the app.
 
-  NoSkip is free and contains ads. Never during your daily check-in.
+  Gazla is free and contains ads. Never during your daily check-in.
 
 - **Category**: primary Health & Fitness, secondary Lifestyle
 - **Support URL**: https://[DOMAIN]/en/help · **Privacy URL**: https://[DOMAIN]/en/privacy
@@ -95,7 +96,7 @@ Karakter sınırları parantez içinde; metinler sınırın altında.
 - **Tam açıklama** (4000): App Store açıklamasının aynısı.
 
 ### English (en-US)
-- **App name** (30): NoSkip: Friends Challenges
+- **App name** (30): Gazla: Challenges with Friends
 - **Short description** (80): Daily challenges with friends: check in, keep the streak, poke the slackers.
 - **Full description** (4000): same as the App Store description.
 

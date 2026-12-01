@@ -46,10 +46,10 @@ export const moments: typeof tr = {
     // "30 DAYS" kartın genişliğine sığmıyor (büyük yazı iki satıra iniyor): "DAY 30"
     bigDays: (n) => `DAY ${n}`,
     sub: (name) => `${name} did it. Your turn.`,
-    handle: (username) => `Find me on NoSkip · @${username}`,
+    handle: (username) => `Find me on Gazla · @${username}`,
     a11y: (days, title, name) => `${days === 1 ? '1 day' : `${days} days`}, ${title}. ${name} did it. Your turn.`,
     dialogTitle: 'Share to Story',
     message: (days, title, name, username) =>
-      `${days === 1 ? '1 DAY' : `${days} DAYS`} · ${title}. ${name} did it. Your turn. Find me on NoSkip · @${username}`,
+      `${days === 1 ? '1 DAY' : `${days} DAYS`} · ${title}. ${name} did it. Your turn. Find me on Gazla · @${username}`,
   },
 };

@@ -4,7 +4,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 export const common: typeof tr = {
-  appName: 'NoSkip',
+  appName: 'Gazla',
   mascot: 'Diken',
 
   close: 'Close',

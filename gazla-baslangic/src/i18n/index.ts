@@ -1,5 +1,5 @@
 /**
- * Çeviri: Türkçe (Gazla) ve İngilizce (NoSkip). Metinler `locales/<dil>/<ad alanı>.ts` sözlüklerinde; Türkçe
+ * Çeviri: Türkçe ve İngilizce (uygulama adı ikisinde de Gazla). Metinler `locales/<dil>/<ad alanı>.ts` sözlüklerinde; Türkçe
  * kaynaktır, İngilizce aynı biçimde olmak zorunda (tip denetimi).
  *
  * Bileşende `const t = useT()` → `t.common.close`, `t.activity.congratsSent(ad)`; dil değişince yeniden çizilir.

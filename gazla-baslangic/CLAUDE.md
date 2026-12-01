@@ -1,4 +1,4 @@
-# Gazla (TR) / NoSkip (Global) — mobil challenge uygulaması
+# Gazla — mobil challenge uygulaması
 
 Arkadaşlarla 7/10/30 günlük challenge. Maskot: Diken (kaktüs). Gelir: rewarded reklam (seri kurtarma) + Keşfet'te banner. v1.0'da abonelik yok.
 
@@ -8,7 +8,7 @@ Arkadaşlarla 7/10/30 günlük challenge. Maskot: Diken (kaktüs). Gelir: reward
 - TanStack Query; çevrimdışı işaretleme kuyruğu MMKV'de
 - expo-notifications, react-native-google-mobile-ads (+ UMP izin formu, iOS ATT)
 - react-native-svg (Diken), Sentry (`src/monitoring/sentry.ts`: `EXPO_PUBLIC_SENTRY_DSN` varsa yayın sürümünde açık)
-- Dil: Türkçe (Gazla) ve İngilizce (NoSkip); tek uygulama, ad ve metinler dile göre (`src/i18n`, aşağıda "Dil")
+- Dil: Türkçe ve İngilizce; tek uygulama, her dilde adı Gazla (mağazada "Gazla: Challenges with Friends" / "Gazla: Arkadaşlarla Challenge"), metinler dile göre (`src/i18n`, aşağıda "Dil"). Eski İngilizce ad NoSkip bırakıldı; yalnızca kimliklerde kalır (bundle id `com.kratsonline.noskip`, EAS `noskip`, Supabase projesi `NoSkip`).
 
 ## Tasarım kaynağı
 `design/` klasöründeki `*.dc.html` dosyaları tek doğru kaynaktır. Her dosya bir ekran; inline style'lar React Native style'larına birebir çevrilir.
@@ -62,7 +62,7 @@ profiles, friendships, blocks, reports, challenge_templates, challenges, challen
 - Evrensel link için web alanında `/.well-known/apple-app-site-association` (appID `<TeamID>.com.kratsonline.noskip`, yollar `/d/*` davet ve `/t/*` şablon linki) ve `/.well-known/assetlinks.json` (paket `com.kratsonline.noskip`, imza SHA-256'sı) yayımlanmalı.
 
 ## Dil (`src/i18n`)
-- Tek uygulama, iki ad: telefon Türkçeyse "Gazla", değilse "NoSkip" (app.config `name` İngilizce, `locales.tr` Türkçe; iOS izin metinleri iki dilde). Dil tercihi `system` (varsayılan; cihazın ilk dili Türkçeyse Türkçe) | `tr` | `en`, cihazda (MMKV) saklanır; Ayarlar → Dil.
+- Tek uygulama, tek ad "Gazla" (app.config `name` ve `locales.tr`; iOS izin metinleri iki dilde). Dil tercihi `system` (varsayılan; cihazın ilk dili Türkçeyse Türkçe) | `tr` | `en`, cihazda (MMKV) saklanır; Ayarlar → Dil.
 - Metinler `src/i18n/locales/<tr|en>/<ad alanı>.ts`: Türkçe kaynaktır (`Messages = typeof tr`), İngilizce aynı biçimde olmak zorunda (tsc). Ad alanı ekran grubu başına (`today`, `poke`, `settings` …), ortak metinler `common` (butonlar, durumlar, `dates.*`, `days(n)`). Yeni ad alanı `locales/<dil>/index.ts`'e eklenir. `as const` yazma; değişken metin fonksiyon (`(n: number) => …`, EN'de tekil/çoğul). Türkçe ekler `@/i18n/trGrammar` (`toDative`, `toAccusative` …).
 - Bileşende `const t = useT()` (dil değişince yeniden çizer); metin üreten saf fonksiyonlar `t: Messages` alır. Bileşen dışında `getT()` (çağrı anındaki dil); modül düzeyinde metin sabiti yazma. Dil gerekiyorsa `useLanguage()` / `getLanguage()`. Sayı `formatNumber(n)`; ay/gün adları `t.common.dates`.
 - Sunucu tarafı: uygulama dili `user_settings.locale`'e yazılır (DataProvider); şablon/rozet/dürtme metinleri `*_en` sütunlarından, push metinleri alıcının dilinde. Sunucu hataları `hint` anahtarı taşır, istemci `t.serverErrors`'ta çözer (supabase/README "Dil"). Dürtme metni `pokeMessageText(m, lang)` / `pokeText(id, tone, lang)`.

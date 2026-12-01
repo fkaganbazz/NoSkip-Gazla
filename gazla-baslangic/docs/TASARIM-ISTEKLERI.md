@@ -1,11 +1,11 @@
-# Gazla / NoSkip: tasarım istekleri
+# Gazla: tasarım istekleri
 
 Bu dosya başka bir sohbete ya da tasarımcıya verilmek için yazıldı; tek başına yeterli. Teslim edilecek her dosyanın adı
 ve ölçüsü aşağıda. Öncelik sırası: **1–3** (beta öncesi şart) → **4–6** → **7** (mağaza gönderiminden önce) → **8**.
 
 ## Ürün ve marka
 
-**Ürün.** Gazla (Türkçe) / NoSkip (diğer diller) aynı uygulamanın iki adı.
+**Ürün.** Gazla: her dilde aynı ad (mağazada "Gazla: Challenges with Friends"). Eski İngilizce ad NoSkip kullanılmıyor.
 - Arkadaşlarla 7, 10 ya da 30 günlük challenge: her gün işaretle, seriyi koru, işaretlemeyen arkadaşını dürt.
 - iOS ve Android.
 
@@ -57,7 +57,7 @@ ve ölçüsü aşağıda. Öncelik sırası: **1–3** (beta öncesi şart) → 
 **Teslim kuralları:**
 - Her iş için vektör kaynak (SVG ya da Figma) + aşağıdaki PNG çıktıları.
 - Hepsi tek klasöre: `design/teslim/`. Dosya adları tablolardaki gibi olmalı.
-- Metin içeren her şey iki dilde: TR (marka adı Gazla) ve EN (marka adı NoSkip).
+- Metin içeren her şey iki dilde (TR ve EN); marka adı ikisinde de Gazla.
 
 ---
 
@@ -166,11 +166,11 @@ E-postayla girişte gönderilen "giriş linki" e-postası.
 - Butonun bağlantısı tam olarak `{{ .ConfirmationURL }}` olmalı. Bu sunucunun yerleştirdiği değişken, değiştirme.
 - İçerik:
   - logo ve Diken (PNG; siteden yüklenecek)
-  - başlık: "Gazla'ya giriş yap" / "Sign in to NoSkip"
+  - başlık: "Gazla'ya giriş yap" / "Sign in to Gazla"
   - tek cümle açıklama ve buton
   - "Bu e-postayı sen istemediysen yok sayabilirsin."
   - altta KRATS ve destek adresi
-- Konu satırları: "Gazla giriş linkin" / "Your NoSkip sign-in link".
+- Konu satırları: "Gazla giriş linkin" / "Your Gazla sign-in link".
 
 ## 7. Mağaza görselleri (gönderimden önce)
 
@@ -222,7 +222,7 @@ tarafından önerildi ve **onay bekliyor**.
 - `design/png/Garden.png`'deki rozet ikonlarıyla (yıldız, güneş, konuşma balonu) aynı çizgi kalınlığı ve görsel ağırlık.
 
 ## İsteğe bağlı
-- Gazla (TR) Instagram "yakında" görselleri: NoSkip görsellerinin Türkçesi, aynı ölçüler (1080×1350 ve 1080×1920).
+- Instagram "yakında" görselleri Gazla adıyla yeniden (eldeki NoSkip görselleri artık kullanılmaz), TR + EN, aynı ölçüler (1080×1350 ve 1080×1920).
 - App Store önizleme videosu (15–30 sn).
 
 ## Teslim kontrol listesi

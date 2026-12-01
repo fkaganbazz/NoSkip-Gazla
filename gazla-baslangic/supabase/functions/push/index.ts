@@ -5,7 +5,7 @@
  *    `{ type: 'INSERT', table: 'notifications', record }`; migration 20261021100200'deki tetikleyici
  *    pg_net ile gönderir, Supabase panelindeki Database Webhook da aynı gövdeyi yollar). `actor_id`
  *    doluysa `claim_social_push(id)`: alıcı dürtme bildirimlerini kapattıysa dürtme gitmez, aynı satır
- *    iki kez gönderilmez. Metin alıcının dilinde (`locale`: 'tr' Gazla, 'en' NoSkip; dürtme metni de o dilde
+ *    iki kez gönderilmez. Metin alıcının dilinde (`locale`: 'tr' ya da 'en'; dürtme metni de o dilde
  *    gelir). Diken satırları (actor_id null) burada atlanır.
  * 2. Diken bildirimleri — `{ mode: 'schedule' }` (pg_cron 15 dakikada bir): `queue_diken_notifications()`
  *    kullanıcının yerel saatinde zamanı gelenleri (günlük hatırlatma, challenge hatırlatması, gün bitiyor,

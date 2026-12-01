@@ -1,5 +1,5 @@
 /**
- * Uygulama dili: Türkçe (Gazla) ya da İngilizce (NoSkip).
+ * Uygulama dili: Türkçe ya da İngilizce (uygulama adı ikisinde de Gazla).
  * Tercih cihazda (MMKV) saklanır. 'system' (varsayılan): cihazın ilk dili Türkçeyse Türkçe, değilse İngilizce.
  * iOS/Android ayarlarında uygulamaya özel dil seçilirse `getLocales()` onu döner (app.config `supportedLocales`).
  */

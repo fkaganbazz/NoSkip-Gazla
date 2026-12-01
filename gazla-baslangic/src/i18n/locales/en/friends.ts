@@ -28,7 +28,7 @@ export const friends: typeof tr = {
     shareLabel: 'Share friend invite',
     message: (username, url) =>
       username
-        ? `Let's do a challenge together on NoSkip. Get the app and search for me as @${username} in Friends: ${url}`
-        : `Let's do a challenge together on NoSkip. Get the app: ${url}`,
+        ? `Let's do a challenge together on Gazla. Get the app and search for me as @${username} in Friends: ${url}`
+        : `Let's do a challenge together on Gazla. Get the app: ${url}`,
   },
 };

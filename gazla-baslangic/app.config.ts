@@ -119,19 +119,19 @@ const SK_AD_NETWORK_ITEMS = [
 ];
 
 // Uygulama adı ve izin metinleri (dile göre) -------------------------------------------------------
-// Tek uygulama, iki ad: telefon Türkçeyse "Gazla", diğer dillerde "NoSkip" (src/i18n). Temel değerler İngilizce
+// Uygulamanın adı her dilde "Gazla" (mağazada "Gazla: Challenges with Friends"). Temel değerler İngilizce
 // (Info.plist, Android values/); Türkçe `locales.tr` ile (iOS tr.lproj/InfoPlist.strings, Android values-b+tr/).
 
-const APP_NAME = { en: 'NoSkip', tr: 'Gazla' };
+const APP_NAME = { en: 'Gazla', tr: 'Gazla' };
 
 const permissions = {
   en: {
-    camera: 'NoSkip uses your camera so you can take photo proof for your daily task.',
-    photos: 'NoSkip accesses your photos so you can pick a photo proof or a profile picture.',
+    camera: 'Gazla uses your camera so you can take photo proof for your daily task.',
+    photos: 'Gazla accesses your photos so you can pick a photo proof or a profile picture.',
     contacts:
-      'NoSkip uses the email addresses in your contacts to find your friends. The addresses themselves are never sent; only their hashes are sent and compared.',
+      'Gazla uses the email addresses in your contacts to find your friends. The addresses themselves are never sent; only their hashes are sent and compared.',
     tracking:
-      'If you allow it, ads in NoSkip are chosen based on your interests. This does not affect how you use the app; the streak rescue ad works even if you say no.',
+      'If you allow it, ads in Gazla are chosen based on your interests. This does not affect how you use the app; the streak rescue ad works even if you say no.',
   },
   tr: {
     camera: 'Gazla, günlük görevin için fotoğraf kanıtı çekebilmen için kameranı kullanır.',
