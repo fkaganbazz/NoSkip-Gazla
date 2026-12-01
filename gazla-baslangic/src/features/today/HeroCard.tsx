@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { RollingText } from '@/components/RollingText';
 import Diken from '@/components/Diken';
 import { DropMeter } from '@/components/DropMeter';
 import { StreakChip } from '@/components/StreakChip';
@@ -24,8 +25,9 @@ export default function HeroCard({ done, total, hero }: Props) {
 
       <View style={styles.column}>
         <StreakChip days={hero.streak} />
-        <Text style={[todayTypography.heroTitle, { color: c.heroTitle }]}>{hero.title}</Text>
-        <Text style={[todayTypography.heroSub, { color: c.heroSub }]}>{hero.sub}</Text>
+        {/* Görev işaretlenince başlık ve alt metin kayarak değişir */}
+        <RollingText value={hero.title} numberOfLines={3} style={[todayTypography.heroTitle, { color: c.heroTitle }]} />
+        <RollingText value={hero.sub} numberOfLines={4} style={[todayTypography.heroSub, { color: c.heroSub }]} />
         <DropMeter filled={done} total={total} showLabel labelColor={c.heroSub} style={styles.drops} />
       </View>
 

@@ -1,16 +1,56 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, {
+  cancelAnimation,
+  Easing,
+  FadeIn,
+  FadeInDown,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withTiming,
+  ZoomIn,
+} from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import Diken from '@/components/Diken';
 import SpeechBubble from '@/components/SpeechBubble';
 import { useT } from '@/i18n';
-import { useTheme } from '@/theme';
+import { motion, useTheme } from '@/theme';
 import { onboardingColors, onboardingMetrics as m } from '@/theme/onboarding';
 
 /** Sanat alanı tasarımda y 100–494; içindeki öğeler bu alana göre konumlanır */
 const ART_HEIGHT = m.welcomeArtBottom - m.welcomeArtTop;
 const y = (designTop: number) => designTop - m.welcomeArtTop;
+
+// Karşılamanın giriş anı: halkalar açılır → Diken aşağıdan yükselir → parıltılar → balon "pop" (sonra sayfa, welcome.tsx)
+const RING = (delay: number) => ZoomIn.duration(520).delay(delay).easing(Easing.out(Easing.cubic)).reduceMotion(ReduceMotion.System);
+const RISE = FadeInDown.springify()
+  .damping(18)
+  .stiffness(140)
+  .delay(140)
+  .withInitialValues({ transform: [{ translateY: 48 }] })
+  .reduceMotion(ReduceMotion.System);
+const SPARKLE = FadeIn.duration(600).delay(420).reduceMotion(ReduceMotion.System);
+const BUBBLE = ZoomIn.springify().damping(16).stiffness(220).delay(620).reduceMotion(ReduceMotion.System);
+
+/** El sallayan Diken'in hafif salınımı (giriş bittikten sonra, ±2°; "hareketi azalt"ta yok) */
+function useSway() {
+  const reduced = useReducedMotion();
+  const angle = useSharedValue(0);
+  useEffect(() => {
+    if (reduced) return;
+    angle.value = withDelay(
+      1100,
+      withRepeat(withTiming(1, { duration: 1600, easing: Easing.inOut(Easing.sin) }), -1, true),
+    );
+    return () => cancelAnimation(angle);
+  }, [reduced, angle]);
+  return useAnimatedStyle(() => ({ transform: [{ rotate: `${angle.value * 4 - 2}deg` }] }));
+}
 
 type Props = {
   /** Sanatın üstünde logo için ayrılan yükseklik */
@@ -25,11 +65,13 @@ export default function WelcomeArt({ reservedTop }: Props) {
   const c = onboardingColors[scheme];
   const [height, setHeight] = useState(0);
   const scale = height > 0 ? Math.min(1, (height - reservedTop) / ART_HEIGHT) : 1;
+  const sway = useSway();
 
   return (
     <View style={styles.area} onLayout={(e) => setHeight(e.nativeEvent.layout.height)}>
       <View style={[styles.art, { transform: [{ scale: Math.max(scale, 0.5) }] }]}>
-        <View
+        <Animated.View
+          entering={RING(0)}
           style={[
             styles.circle,
             {
@@ -42,7 +84,8 @@ export default function WelcomeArt({ reservedTop }: Props) {
             },
           ]}
         />
-        <View
+        <Animated.View
+          entering={RING(80)}
           style={[
             styles.circle,
             {
@@ -57,6 +100,7 @@ export default function WelcomeArt({ reservedTop }: Props) {
         />
 
         {/* Parıltılar: tasarımdaki 390×500 SVG'nin sanat alanına düşen kısmı */}
+        <Animated.View entering={SPARKLE} style={styles.sparkles}>
         <Svg
           width={m.welcomeFrameWidth}
           height={ART_HEIGHT}
@@ -79,15 +123,20 @@ export default function WelcomeArt({ reservedTop }: Props) {
           <Circle cx={312} cy={262} r={3} fill={c.sparkleLight} opacity={0.55} />
           <Circle cx={36} cy={150} r={3} fill={c.sparkleLight} opacity={0.45} />
         </Svg>
+        </Animated.View>
 
         {/* Yeşil zemin koyu modda da yeşil: balon beyaz kalır */}
-        <SpeechBubble tail="bottom-right" shadow="deep" tone="light" style={styles.bubble}>
-          {t.onboarding.welcome.bubble}
-        </SpeechBubble>
+        <Animated.View entering={BUBBLE} style={[styles.bubble, styles.bubbleOrigin]}>
+          <SpeechBubble tail="bottom-right" shadow="deep" tone="light">
+            {t.onboarding.welcome.bubble}
+          </SpeechBubble>
+        </Animated.View>
 
-        <View style={styles.diken}>
-          <Diken mood="selam" stage="tam" size={m.welcomeDiken.size} />
-        </View>
+        <Animated.View entering={RISE} style={styles.diken}>
+          <Animated.View style={[styles.swayOrigin, sway]}>
+            <Diken mood="selam" stage="tam" size={m.welcomeDiken.size} />
+          </Animated.View>
+        </Animated.View>
       </View>
     </View>
   );
@@ -122,5 +171,13 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: m.welcomeDiken.left,
     top: y(m.welcomeDiken.top),
+  },
+  // Balon kuyruğunun ucundan (sağ alt) büyür
+  bubbleOrigin: {
+    transformOrigin: 'right bottom',
+  },
+  // Diken saksısının dibinden salınır
+  swayOrigin: {
+    transformOrigin: '50% 100%',
   },
 });

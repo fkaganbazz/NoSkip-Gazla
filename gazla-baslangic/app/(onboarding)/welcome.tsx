@@ -1,14 +1,18 @@
 import { useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated, { ReduceMotion, SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SeedlingIcon } from '@/components/icons';
 import { Button } from '@/components/ui';
 import WelcomeArt from '@/features/onboarding/WelcomeArt';
 import { useT } from '@/i18n';
-import { useTheme } from '@/theme';
+import { motion, useTheme } from '@/theme';
 import { onboardingColors, onboardingMetrics as m, onboardingTypography as ot } from '@/theme/onboarding';
+
+/** Alt sayfa, Diken yükselirken alttan gelir (giriş anı; WelcomeArt) */
+const SHEET_IN = SlideInDown.springify().damping(22).stiffness(160).delay(200).reduceMotion(ReduceMotion.System);
 
 /** Güvenli alanın üstünden sanat alanına kadar logo satırı için ayrılan yer (tasarımda 100 − 47) */
 const LOGO_RESERVE = m.welcomeArtTop - m.designStatusBar;
@@ -34,7 +38,8 @@ export default function WelcomeScreen() {
 
       <WelcomeArt reservedTop={insets.top + LOGO_RESERVE} />
 
-      <View
+      <Animated.View
+        entering={SHEET_IN}
         style={[
           styles.sheet,
           {
@@ -43,19 +48,24 @@ export default function WelcomeScreen() {
             minHeight: m.sheetHeight - m.sheetPaddingBottom + sheetPaddingBottom,
           },
         ]}>
-        <Text accessibilityRole="header" style={[ot.welcomeTitle, { color: c.sheetTitle }]}>
+        <Animated.Text
+          entering={motion.enterUp(4)}
+          accessibilityRole="header"
+          style={[ot.welcomeTitle, { color: c.sheetTitle }]}>
           {t.onboarding.welcome.title}
-        </Text>
-        <Text style={[ot.lead, { color: c.sheetBody }]}>{t.onboarding.welcome.lead}</Text>
-        <View style={styles.buttons}>
+        </Animated.Text>
+        <Animated.Text entering={motion.enterUp(5)} style={[ot.lead, { color: c.sheetBody }]}>
+          {t.onboarding.welcome.lead}
+        </Animated.Text>
+        <Animated.View entering={motion.enterUp(6)} style={styles.buttons}>
           <Button title={t.onboarding.welcome.start} onPress={() => router.push('/(onboarding)/pick-challenge')} />
           <Button
             title={t.onboarding.welcome.haveAccount}
             variant="text"
             onPress={() => router.push('/(onboarding)/sign-in')}
           />
-        </View>
-      </View>
+        </Animated.View>
+      </Animated.View>
     </View>
   );
 }

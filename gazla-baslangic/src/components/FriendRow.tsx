@@ -11,7 +11,7 @@ import { flatShadowStyle } from '@/components/FlatShadow';
 import { CloseIcon, type IconProps } from '@/components/icons';
 import type { AvatarTintKey } from '@/data/types';
 import { useT } from '@/i18n';
-import { borderWidth, cardColors, cardMetrics as m, cardTypography, componentColors, componentMetrics, layout, useTheme } from '@/theme';
+import { borderWidth, cardColors, cardMetrics as m, cardTypography, componentColors, componentMetrics, layout, useTheme, surfaceStyle } from '@/theme';
 
 /** Satırda gösterilen kişi (PersonLite, FriendToday, FriendRequest.person … hepsi uyar) */
 export type FriendRowPerson = {
@@ -255,7 +255,7 @@ function RowAction({ action, name }: { action: FriendRowAction; name: string }) 
 /** Satırları saran kart: yüzey, 1 px kenar, köşe 20 */
 export function FriendList({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const { colors } = useTheme();
-  return <View style={[styles.list, { backgroundColor: colors.surface, borderColor: colors.border }, style]}>{children}</View>;
+  return <View style={[styles.list, { backgroundColor: colors.surface }, surfaceStyle(colors), style]}>{children}</View>;
 }
 
 // Şerit öğesi (Bugün) --------------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { RollingText } from '@/components/RollingText';
 import { typography, useTheme } from '@/theme';
 
 type Props = {
@@ -21,9 +22,7 @@ export default function SectionHeader({ title, detail, detailColor, style }: Pro
         {title}
       </Text>
       {detail ? (
-        <Text style={[typography.captionStrong, { color: detailColor ?? colors.textSecondary }]}>
-          {detail}
-        </Text>
+        <RollingText value={detail} style={[typography.captionStrong, { color: detailColor ?? colors.textSecondary }]} />
       ) : null}
     </View>
   );

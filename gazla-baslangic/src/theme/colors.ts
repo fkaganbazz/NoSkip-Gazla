@@ -73,6 +73,10 @@ export type ColorRoles = {
   surfaceMuted: string;
   /** Kart kenarı, ayraç */
   border: string;
+  /** Tok kartın alt kenarı (2 px düz; 2026-12 yüzey dili, `surfaceStyle`) */
+  surfaceEdge: string;
+  /** Tok kartın çok hafif dış hattı (zeminden ayırsın) */
+  surfaceOutline: string;
 
   /** Başlık ve ana metin */
   text: string;
@@ -121,6 +125,8 @@ export const lightColors: ColorRoles = {
   surface: palette.card,
   surfaceMuted: palette.fill,
   border: palette.line,
+  surfaceEdge: palette.line,
+  surfaceOutline: 'rgba(36, 22, 63, 0.05)',
 
   text: palette.nightPurple,
   textBody: palette.ink700,
@@ -150,6 +156,8 @@ export const darkColors: ColorRoles = {
   surface: palette.darkSurface,
   surfaceMuted: palette.darkFill,
   border: palette.darkLine,
+  surfaceEdge: '#0B0617',
+  surfaceOutline: 'rgba(255, 248, 242, 0.06)',
 
   text: palette.sand, // TodayDark: ana metin
   textBody: palette.darkTextBody,

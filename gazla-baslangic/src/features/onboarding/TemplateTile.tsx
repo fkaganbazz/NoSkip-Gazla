@@ -1,11 +1,13 @@
 import { memo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { PressableScale } from '@/components/PressableScale';
 import { CategoryTile } from '@/components/CategoryTile';
 import { CheckIcon } from '@/components/icons';
 import type { Template } from '@/data';
 import { useT } from '@/i18n';
-import { borderWidth, typography, useTheme } from '@/theme';
+import { borderWidth, typography, useTheme, motion } from '@/theme';
 import { onboardingColors, onboardingMetrics as m, onboardingTypography as ot } from '@/theme/onboarding';
 
 import { templateMeta } from './logic';
@@ -31,7 +33,8 @@ function TemplateTile({ template, selected, onPick }: Props) {
       : undefined;
 
   return (
-    <Pressable
+    <PressableScale
+        haptic="selection"
       onPress={() => onPick(template.id)}
       accessibilityRole="radio"
       accessibilityState={{ selected, checked: selected }}
@@ -55,11 +58,11 @@ function TemplateTile({ template, selected, onPick }: Props) {
         {meta}
       </Text>
       {selected && (
-        <View style={[styles.badge, { backgroundColor: c.tileSelected }]}>
+        <Animated.View entering={motion.badgeIn} exiting={motion.badgeOut} style={[styles.badge, { backgroundColor: c.tileSelected }]}>
           <CheckIcon color={c.tileBadgeIcon} size={m.tileBadgeIconSize} strokeWidth={m.tileBadgeIconStroke} />
-        </View>
+        </Animated.View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 

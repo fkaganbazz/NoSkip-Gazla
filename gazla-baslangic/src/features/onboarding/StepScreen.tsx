@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { layout, typography, useTheme } from '@/theme';
+import { layout, typography, useTheme, motion } from '@/theme';
 import { onboardingMetrics as m } from '@/theme/onboarding';
 
 type Props = {
@@ -38,7 +39,11 @@ export default function StepScreen({
           { paddingTop: insets.top + layout.screenTopGap, paddingBottom: Math.max(insets.bottom, paddingBottom) },
         ]}>
         {children}
-        {footer && <View style={[styles.footer, { gap: footerGap }]}>{footer}</View>}
+        {footer && (
+          <Animated.View entering={motion.nativeOnly(motion.enterUp(3))} style={[styles.footer, { gap: footerGap }]}>
+            {footer}
+          </Animated.View>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -57,10 +62,12 @@ export function StepIntro({
   const { colors } = useTheme();
   return (
     <View style={[styles.intro, { marginTop }]}>
-      <Text accessibilityRole="header" style={[typography.title1, { color: colors.text }]}>
+      <Animated.Text entering={motion.nativeOnly(motion.enterUp(0))} accessibilityRole="header" style={[typography.title1, { color: colors.text }]}>
         {title}
-      </Text>
-      <Text style={[typography.body, { color: colors.textBody }]}>{body}</Text>
+      </Animated.Text>
+      <Animated.Text entering={motion.nativeOnly(motion.enterUp(1))} style={[typography.body, { color: colors.textBody }]}>
+        {body}
+      </Animated.Text>
     </View>
   );
 }

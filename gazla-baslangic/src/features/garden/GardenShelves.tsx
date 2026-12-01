@@ -51,7 +51,7 @@ export default function GardenShelves({ items, onOpen, onNext }: Props) {
               const look = looks[s * m.perShelf + i];
               return (
                 // Bitkiler rafa sırayla belirir (ekranın giriş anının parçası)
-                <Animated.View key={slot.challengeId} entering={motion.enterUp(s * m.perShelf + i + 1)} style={styles.cell}>
+                <Animated.View key={slot.challengeId} entering={motion.nativeOnly(motion.enterUp(s * m.perShelf + i + 1))} style={styles.cell}>
                   <PressableScale
                     onPress={() => onOpen(slot.challengeId)}
                     accessibilityRole="button"

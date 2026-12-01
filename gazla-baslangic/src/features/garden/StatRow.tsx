@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useT } from '@/i18n';
-import { borderWidth, typography, useTheme } from '@/theme';
+import { borderWidth, typography, useTheme, surfaceStyle } from '@/theme';
 import { gardenMetrics as m, gardenTypography } from '@/theme/garden';
 
 type Props = {
@@ -29,7 +29,7 @@ function Stat({ value, label, valueColor }: { value: number; label: string; valu
     <View
       accessible
       accessibilityLabel={`${label}: ${value}`}
-      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      style={[styles.card, { backgroundColor: colors.surface }, surfaceStyle(colors)]}>
       <Text style={[gardenTypography.statValue, { color: valueColor }]}>{value}</Text>
       <Text numberOfLines={1} style={[typography.smallStrong, { color: colors.textSecondary }]}>
         {label}

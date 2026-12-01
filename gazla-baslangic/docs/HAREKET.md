@@ -43,6 +43,9 @@ Uygulamadaki animasyon ve titreşim kuralları (2026-12 yenileme). Token'lar `sr
 | `TaskCard` aksiyonu | yapılınca yeşil dolgu ortadan büyür, ikon tike döner (0.25 → 1), kısa "tık" | işaretle tipinde hafif |
 | `ProgressBar` | değer değişince kayarak dolar (ilk çizimde yerinde) | — |
 | `BottomFade` | — (yüzen butonun arkasında zemine geçiş) | — |
+| `RollingText` | değer değişince eski yukarı söner, yeni alttan gelir (eski değer akış dışında; düzen kaymaz) | — |
+| `OnboardingHeader` | o anki adım parçası açılışta soldan dolar | — |
+| Seçilebilir karolar (ilk challenge, dürtme mesajı) | 0.96; tik rozeti yayla belirir (`badgeIn`) | seçim |
 
 Kutlama anları ayrı: seri alevi ve konfeti `src/features/moments` (`streakFlareMotion`, `src/theme/moments.ts`).
 
@@ -51,6 +54,22 @@ Kutlama anları ayrı: seri alevi ve konfeti `src/features/moments` (`streakFlar
 Bugün (kahraman → başlık → görevler → arkadaşlar), Keşfet (öne çıkan → liste), Arkadaşlar (davet kartı → listeler),
 Bahçem (istatistik → raf; bitkiler sırayla → rozetler), Detay (başlık → çipler → ilerleme → grup), Aktivite (gün grupları).
 Bugün'de görev ekleme/çıkarma ve Keşfet süzmede satırlar `reflow` ile yer değiştirir.
+
+## Karşılama
+
+Uygulamanın ilk izlenimi tek düzenli an: halkalar açılır → Diken aşağıdan yükselir → parıltılar → balon "pop" → alt sayfa
+alttan gelir → başlık, metin, butonlar sırayla. Sonra Diken hafifçe salınır (±2°, "hareketi azalt"ta yok).
+
+## Yüzeyler
+
+Kart, liste grubu, istatistik ve rozet karoları `surfaceStyle(colors)`: kenar çizgisi yerine altta 2 px düz kenar
+(`surfaceEdge`) + çok hafif dış hat (`surfaceOutline`) — butonların tok gölgesiyle aynı dil.
+
+## Web önizlemesi
+
+react-native-web'de Reanimated'in giriş animasyonu, öğe yeniden çizilince kopyasını yanlış yerde bırakıyor (içerik üst
+üste biniyor). Bu yüzden web'de `Reveal` düz kutu, yeniden çizilen ekranlardaki girişler `motion.nativeOnly(...)`,
+yer değiştirme (`reflow`) kapalı. Giriş animasyon nesneleri sıra başına sabit (`enterUp(i)` önbellekli). Telefonda hepsi açık.
 
 ## Titreşim
 

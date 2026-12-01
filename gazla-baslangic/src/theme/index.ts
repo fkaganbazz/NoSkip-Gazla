@@ -19,6 +19,13 @@ export { actionSheetMetrics, actionSheetTypography, sheetColors, sheetDikenMetri
 export { speechBubbleColors, speechBubbleMetrics, speechBubbleTypography, type SpeechBubbleColors } from './speechBubble';
 export { borderWidth, iconMetrics, layout, radius, spacing } from './spacing';
 export * as motion from './motion';
+
+/**
+ * Tok yüzey (kart, liste grubu, istatistik karosu): kenar çizgisi yerine altta 2 px düz kenar + çok hafif dış hat —
+ * butonların tok gölgesiyle aynı dil (2026-12). `backgroundColor` ayrıca verilir.
+ */
+export const surfaceStyle = (c: import('./colors').ColorRoles) =>
+  ({ borderWidth: 0, boxShadow: `0 0 0 1px ${c.surfaceOutline}, 0 2px 0 ${c.surfaceEdge}` }) as const;
 export { tabBarColors, tabBarMetrics, type TabBarColors } from './tabBar';
 export { todayColors, todayMetrics, todayTypography, type TodayColors } from './today';
 export { fontAssets, fonts, typography, type TypographyVariant } from './typography';

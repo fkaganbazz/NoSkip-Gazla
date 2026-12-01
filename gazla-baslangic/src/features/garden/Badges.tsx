@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import type { Badge } from '@/data';
 import { useT } from '@/i18n';
-import { borderWidth, typography, useTheme } from '@/theme';
+import { borderWidth, typography, useTheme, surfaceStyle } from '@/theme';
 import { badgeIconColor, badgeTints, gardenColors, gardenMetrics as m } from '@/theme/garden';
 
 import { badgeIcons } from './icons';
@@ -73,7 +73,7 @@ function BadgeTile({ badge }: { badge: Badge }) {
     <View
       accessible
       accessibilityLabel={t.garden.badges.earnedA11y(badge.title, badge.description)}
-      style={[styles.tile, styles.earnedTile, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      style={[styles.tile, styles.earnedTile, { backgroundColor: colors.surface }, surfaceStyle(colors)]}>
       <View style={[styles.circle, { backgroundColor: badgeTints[badge.tint] }]}>
         <Icon color={badgeIconColor} size={m.badgeIconSize} strokeWidth={m.badgeIconStrokeWidth} />
       </View>

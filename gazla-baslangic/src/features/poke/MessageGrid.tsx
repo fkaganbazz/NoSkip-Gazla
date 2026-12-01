@@ -1,10 +1,12 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { PressableScale } from '@/components/PressableScale';
 import { CheckIcon } from '@/components/icons';
 import { pokeText } from '@/content/pokes';
 import type { PokeMessage } from '@/data';
 import { useLanguage } from '@/i18n';
-import { useTheme } from '@/theme';
+import { useTheme, motion } from '@/theme';
 import { socialColors, socialMetrics as m, socialTypography } from '@/theme/social';
 
 type Props = {
@@ -31,7 +33,8 @@ export default function MessageGrid({ messages, selectedKey, onSelect }: Props) 
           {row.map((msg) => {
             const selected = msg.key === selectedKey;
             return (
-              <Pressable
+              <PressableScale
+                haptic="selection"
                 key={msg.key}
                 onPress={() => onSelect(msg.key)}
                 accessibilityRole="radio"
@@ -46,15 +49,15 @@ export default function MessageGrid({ messages, selectedKey, onSelect }: Props) 
                   {pokeText(msg.key, msg.tone, lang) ?? msg.text}
                 </Text>
                 {selected && (
-                  <View style={[styles.badge, { backgroundColor: c.selectedBorder }]}>
+                  <Animated.View entering={motion.badgeIn} exiting={motion.badgeOut} style={[styles.badge, { backgroundColor: c.selectedBorder }]}>
                     <CheckIcon
                       color={c.selectedBadgeIcon}
                       size={m.messageBadgeIconSize}
                       strokeWidth={m.messageBadgeIconStrokeWidth}
                     />
-                  </View>
+                  </Animated.View>
                 )}
-              </Pressable>
+              </PressableScale>
             );
           })}
           {row.length === 1 && <View style={styles.spacer} />}

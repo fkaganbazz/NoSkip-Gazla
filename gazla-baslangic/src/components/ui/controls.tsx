@@ -31,6 +31,7 @@ import {
   useTheme,
   type ChallengeTint,
   type Tint,
+  surfaceStyle,
 } from '@/theme';
 
 // Yuvarlak ikon butonu ve ekran başlığı ---------------------------------------------------------
@@ -554,7 +555,7 @@ type CardProps = {
 /** Kart: yüzey, 1 px kenar, 22 köşe */
 export function Card({ children, onPress, accessibilityLabel, accessibilityHint, style }: CardProps) {
   const { colors } = useTheme();
-  const base = [styles.card, { backgroundColor: colors.surface, borderColor: colors.border }];
+  const base = [styles.card, { backgroundColor: colors.surface }, surfaceStyle(colors)];
   if (!onPress) return <View style={[base, style]}>{children}</View>;
   return (
     <PressableScale

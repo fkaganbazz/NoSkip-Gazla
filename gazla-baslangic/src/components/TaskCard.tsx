@@ -9,7 +9,7 @@ import { ProgressBar } from '@/components/ProgressBar';
 import type { ChallengeCategory, ChallengeIconKey, ChallengeTintKey, TaskType } from '@/data/types';
 import { useT, type Messages } from '@/i18n';
 import { lightHaptic } from '@/media/haptics';
-import { borderWidth, cardColors, cardMetrics as m, cardTypography, motion, useTheme } from '@/theme';
+import { borderWidth, cardColors, cardMetrics as m, cardTypography, motion, useTheme, surfaceStyle } from '@/theme';
 
 /** Görev kartının gösterdiği veri (Bugün: `toTaskRow`) */
 export type TaskCardTask = {
@@ -46,11 +46,8 @@ function TaskCardBase({ task, onPressBody, onPressAction, style }: Props) {
     <View
       style={[
         styles.card,
-        {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
-          boxShadow: c.taskCardShadow ? `0 ${m.taskShadowY}px ${m.taskShadowBlur}px ${c.taskCardShadow}` : undefined,
-        },
+        { backgroundColor: colors.surface },
+        surfaceStyle(colors),
         style,
       ]}>
       <Pressable

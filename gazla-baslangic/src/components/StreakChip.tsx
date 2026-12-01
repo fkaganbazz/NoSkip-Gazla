@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { RollingText } from '@/components/RollingText';
 import { StreakIcon } from '@/components/icons';
 import { useT } from '@/i18n';
 import { cardColors, cardMetrics as m, cardTypography, radius, useTheme } from '@/theme';
@@ -24,7 +25,7 @@ export function StreakChip({ days, label, style }: Props) {
       accessibilityLabel={t.components.streakChip.a11y(days)}
       style={[styles.chip, { backgroundColor: c.streakChipBg }, style]}>
       <StreakIcon color={c.streakChipIcon} size={m.streakIconSize} strokeWidth={m.streakIconStrokeWidth} />
-      <Text style={[cardTypography.streakChip, { color: c.streakChipText }]}>{label ?? t.components.streakChip.label(days)}</Text>
+      <RollingText value={label ?? t.components.streakChip.label(days)} style={[cardTypography.streakChip, { color: c.streakChipText }]} />
     </View>
   );
 }

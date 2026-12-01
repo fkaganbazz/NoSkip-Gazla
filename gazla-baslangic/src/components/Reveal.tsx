@@ -4,7 +4,7 @@
  * yeni yerlerine kayar. "Hareketi azalt"ta yalnızca belirir. Her bölüme değil, ekranın ana bloklarına koy.
  */
 import type { ReactNode } from 'react';
-import type { StyleProp, ViewStyle } from 'react-native';
+import { Platform, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { motion } from '@/theme';
@@ -19,7 +19,12 @@ type Props = {
   children: ReactNode;
 };
 
+// Web'de (önizleme) düz kutu: react-native-web'de giriş animasyonlu öğe yeniden çizilince Reanimated kopyasını
+// yanlış yerde bırakıyor (içerik üst üste biniyor). Telefonda Reanimated'in kendi motoru doğru çalışır.
+const WEB = Platform.OS === 'web';
+
 export function Reveal({ index = 0, reflow, exit, style, children }: Props) {
+  if (WEB) return <View style={style}>{children}</View>;
   return (
     <Animated.View
       entering={motion.enterUp(index)}
