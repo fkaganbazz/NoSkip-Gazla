@@ -10,6 +10,7 @@ import {
   AddIcon,
   BellIcon,
   CameraIcon,
+  challengeIcons,
   CheckIcon,
   CopyIcon,
   HandIcon,
@@ -17,6 +18,7 @@ import {
   SendIcon,
   ShareIcon,
 } from '@/components/icons';
+import type { ChallengeIconKey } from '@/data/types';
 import OnboardingHeader from '@/components/OnboardingHeader';
 import { ProgressBar } from '@/components/ProgressBar';
 import SearchField from '@/components/SearchField';
@@ -447,6 +449,12 @@ export default function ComponentsScreen() {
             <CategoryTile icon={AddIcon} tint={{ bg: colors.actionTint, ink: colors.actionText }} />
           </View>
           <Caption>detoks · sosyal · spor · yeme · okuma · para · tuhaf · özel · ikon bileşeni + doğrudan renk</Caption>
+          <View style={styles.row}>
+            {(Object.keys(challengeIcons) as ChallengeIconKey[]).map((key) => (
+              <CategoryTile key={key} icon={key} size={42} />
+            ))}
+          </View>
+          <Caption>bütün challenge ikonları (docs/IKONLAR.md)</Caption>
           <View style={styles.row}>
             <CategoryTile category="detox" icon="phoneOff" size={36} />
             <CategoryTile category="detox" icon="phoneOff" size={42} />

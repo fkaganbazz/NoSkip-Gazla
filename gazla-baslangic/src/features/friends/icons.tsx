@@ -55,7 +55,7 @@ export function FlagIcon(props: IconProps) {
   return (
     <LineIcon {...props}>
       <Path d="M5 21 V4" />
-      <Path d="M5 4.5 H17 L14.5 8.5 L17 12.5 H5" />
+      <Path d="M5 5 C7.5 3.5 9.5 3.5 12 5 C14.5 6.5 16.5 6.5 19 5 V13 C16.5 14.5 14.5 14.5 12 13 C9.5 11.5 7.5 11.5 5 13" />
     </LineIcon>
   );
 }
@@ -64,7 +64,7 @@ export function FlagIcon(props: IconProps) {
 export function ShieldIcon(props: IconProps) {
   return (
     <LineIcon {...props}>
-      <Path d="M12 3 L20 6 V12 C20 16.5 16.5 20 12 21 C7.5 20 4 16.5 4 12 V6 Z" />
+      <Path d="M11.3 3.3 C11.8 3.1 12.2 3.1 12.7 3.3 L18.7 5.6 C19.5 5.9 20 6.6 20 7.5 V12 C20 16.5 16.5 20 12 21 C7.5 20 4 16.5 4 12 V7.5 C4 6.6 4.5 5.9 5.3 5.6 Z" />
     </LineIcon>
   );
 }

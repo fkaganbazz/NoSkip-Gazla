@@ -340,7 +340,8 @@ $$;
 -- İstemcideki anahtarlarla aynı (src/data/types.ts ChallengeIconKey, ChallengeTintKey)
 create function app.challenge_icons() returns text[]
 language sql immutable parallel safe as $$
-  select array['check', 'coffee', 'phoneOff', 'chatHeart', 'timer', 'book', 'wallet', 'toothbrush', 'candy']
+  select array['check', 'coffee', 'phoneOff', 'chatHeart', 'timer', 'book', 'wallet', 'toothbrush', 'candy',
+               'water', 'walk', 'dumbbell', 'sleep', 'meditate', 'journal', 'apple', 'sunrise']
 $$;
 create function app.challenge_tints() returns text[]
 language sql immutable parallel safe as $$

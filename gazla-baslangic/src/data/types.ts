@@ -62,7 +62,15 @@ export type ChallengeIconKey =
   | 'book'
   | 'wallet'
   | 'toothbrush'
-  | 'candy';
+  | 'candy'
+  | 'water'
+  | 'walk'
+  | 'dumbbell'
+  | 'sleep'
+  | 'meditate'
+  | 'journal'
+  | 'apple'
+  | 'sunrise';
 /** Challenge renk anahtarı (challenge_templates.tint / challenges.tint) */
 export type ChallengeTintKey = 'lilac' | 'rose' | 'green' | 'butter' | 'peach' | 'teal' | 'sky';
 

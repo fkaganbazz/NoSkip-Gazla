@@ -132,11 +132,19 @@ const ICON_WORDS: [ChallengeIconKey, string[]][] = [
   ['coffee', ['kahve', 'kafein', 'coffee', 'caffeine']],
   ['candy', ['şeker', 'seker', 'tatlı', 'tatli', 'çikolata', 'cikolata', 'sugar', 'sweet', 'candy', 'chocolate']],
   ['phoneOff', ['telefon', 'ekran', 'sosyal medya', 'instagram', 'tiktok', 'phone', 'screen', 'social']],
+  ['journal', ['günlük yaz', 'gunluk yaz', 'yaz', 'not al', 'journal', 'write', 'diary']],
   ['book', ['kitap', 'oku', 'sayfa', 'book', 'read', 'page']],
   ['wallet', ['para', 'harca', 'alışveriş', 'alisveris', 'birikim', 'tasarruf', 'money', 'spend', 'saving', 'shopping']],
   ['toothbrush', ['diş', 'teeth', 'tooth', 'floss']],
+  ['water', ['su iç', 'su ic', 'bardak', 'litre', 'water', 'hydrat']],
+  ['walk', ['yürü', 'yuru', 'adım', 'adim', 'koş', 'kos', 'walk', 'step', 'run']],
+  ['dumbbell', ['spor', 'egzersiz', 'antrenman', 'ağırlık', 'agirlik', 'şınav', 'sinav', 'mekik', 'workout', 'gym', 'push', 'squat']],
+  ['meditate', ['meditasyon', 'nefes', 'yoga', 'meditat', 'breath', 'mindful']],
+  ['sunrise', ['erken kalk', 'sabah', 'erkenci', 'wake', 'morning', 'early']],
+  ['sleep', ['uyku', 'uyu', 'erken yat', 'sleep', 'bed']],
+  ['apple', ['meyve', 'sebze', 'sağlıklı', 'saglikli', 'salata', 'fruit', 'veggie', 'vegetable', 'healthy', 'salad']],
   ['chatHeart', ['ara', 'mesaj', 'teşekkür', 'tesekkur', 'iltifat', 'aile', 'call', 'text', 'thank', 'compliment', 'family']],
-  ['timer', ['dakika', 'meditasyon', 'egzersiz', 'spor', 'yürü', 'yuru', 'koş', 'kos', 'plank', 'minute', 'meditat', 'workout', 'walk', 'run']],
+  ['timer', ['dakika', 'saniye', 'plank', 'minute', 'second']],
 ];
 
 /** Renk sırası: Bugün'de yan yana kartlar ayrışsın diye kullanılmayan ilk renk */
